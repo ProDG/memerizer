@@ -1,0 +1,48 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.meme-designer-shell {
+  display: grid;
+  grid-template-columns: 220px 1fr 280px;
+  grid-template-rows: 48px 1fr;
+  grid-template-areas:
+    "toolbar toolbar toolbar"
+    "layer-list canvas-area properties-panel";
+  width: 100%;
+  height: 100%;
+}
+
+.toolbar {
+  grid-area: toolbar;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-bottom: 1px solid #ccc;
+}
+
+.layer-list {
+  grid-area: layer-list;
+  background-color: #e8e8e8;
+  overflow-y: auto;
+  border-right: 1px solid #ccc;
+}
+
+.canvas-area {
+  grid-area: canvas-area;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.properties-panel {
+  grid-area: properties-panel;
+  background-color: #e8e8e8;
+  overflow-y: auto;
+  border-left: 1px solid #ccc;
+}

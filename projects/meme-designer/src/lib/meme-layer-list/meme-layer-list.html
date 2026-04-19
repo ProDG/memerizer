@@ -1,0 +1,16 @@
+<div class="panel-label">Layers</div>
+
+@if (layers.length === 0) {
+  <div class="empty-hint">No layers yet</div>
+}
+
+@for (layer of layers; track layer.id) {
+  <div
+    class="layer-card"
+    [class.selected]="layer.id === selectedLayerId"
+    (click)="selectLayer(layer.id)"
+  >
+    <span class="layer-preview">{{ truncate(layer.content) }}</span>
+    <button class="delete-btn" (click)="removeLayer(layer.id, $event)" title="Delete layer">✕</button>
+  </div>
+}

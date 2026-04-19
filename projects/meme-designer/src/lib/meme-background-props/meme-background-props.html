@@ -1,0 +1,71 @@
+<div class="bg-props">
+  <div class="section-title">Background Color</div>
+
+  <div class="field-row">
+    <label for="hexInput">Hex</label>
+    <div class="hex-row">
+      <div class="color-swatch" [style.background]="hexInput"></div>
+      <input
+        id="hexInput"
+        type="text"
+        class="hex-input"
+        [(ngModel)]="hexInput"
+        (change)="onHexChange()"
+        maxlength="7"
+        placeholder="#ffffff"
+        pattern="^#[0-9a-fA-F]{6}$"
+      />
+    </div>
+  </div>
+
+  <div class="field-row">
+    <label for="hueSlider">Hue</label>
+    <div class="slider-row">
+      <input
+        id="hueSlider"
+        type="range"
+        class="slider hue-slider"
+        [(ngModel)]="hue"
+        (input)="onSliderChange()"
+        min="0"
+        max="360"
+        step="1"
+      />
+      <span class="slider-value">{{ hue }}°</span>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <label for="satSlider">Saturation</label>
+    <div class="slider-row">
+      <input
+        id="satSlider"
+        type="range"
+        class="slider"
+        [(ngModel)]="saturation"
+        (input)="onSliderChange()"
+        min="0"
+        max="100"
+        step="1"
+      />
+      <span class="slider-value">{{ saturation }}%</span>
+    </div>
+  </div>
+
+  <div class="field-row">
+    <label for="lightSlider">Lightness</label>
+    <div class="slider-row">
+      <input
+        id="lightSlider"
+        type="range"
+        class="slider"
+        [(ngModel)]="lightness"
+        (input)="onSliderChange()"
+        min="0"
+        max="100"
+        step="1"
+      />
+      <span class="slider-value">{{ lightness }}%</span>
+    </div>
+  </div>
+</div>
